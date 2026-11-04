@@ -4,6 +4,7 @@ type ButtonProps = {
   size?: 'sm' | 'md' | 'lg'
   disabled?: boolean
   type?: 'button' | 'submit' | 'reset'
+  iconPosition?: 'left' | 'right'
 }
 
 const {
@@ -11,11 +12,18 @@ const {
   size = 'md',
   disabled = false,
   type = 'button',
+  iconPosition = 'left',
 } = defineProps<ButtonProps>()
 </script>
 <template>
   <button :type="type" :disabled="disabled" class="ui-button" :class="[variant, size]">
+    <span v-if="$slots.icon && iconPosition === 'left'" class="ui-button__icon">
+      <slot name="icon" />
+    </span>
     <slot />
+    <span v-if="$slots.icon && iconPosition === 'right'" class="ui-button__icon">
+      <slot name="icon" />
+    </span>
   </button>
 </template>
 <style scoped>
@@ -23,6 +31,7 @@ const {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   cursor: pointer;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -98,6 +107,16 @@ const {
     --btn-py: 12px;
     --btn-px: 24px;
     --btn-fs: 16px;
+  }
+}
+
+.ui-button__icon {
+  display: inline-flex;
+  align-items: center;
+
+  & > :deep(svg) {
+    height: 16px;
+    width: 16px;
   }
 }
 </style>

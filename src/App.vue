@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import IconDownload from './assets/styles/icons/IconDownload.vue'
 import UiButton from './components/ui/UiButton.vue'
 
 const variants = ['primary', 'secondary', 'outline', 'danger'] as const
@@ -21,6 +22,17 @@ const sizes = ['sm', 'md', 'lg'] as const
         <UiButton type="submit">Submit</UiButton>
         <UiButton type="reset" variant="outline">Reset</UiButton>
       </form>
+    </section>
+
+    <section class="row">
+      <h3>Icon left</h3>
+      <UiButton type="submit" icon-position="left">
+        <template #icon>
+          <IconDownload />
+        </template>
+
+        Submit</UiButton
+      >
     </section>
   </main>
 </template>
