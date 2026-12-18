@@ -6,13 +6,15 @@ type InputProps = {
     label?: string
     placeholder?: string
     hint?: string
+    disabled?: boolean
 }
 
 const { 
     id,
     placeholder, 
     label,
-    hint
+    hint,
+    disabled
 } = defineProps<InputProps>()
 
 const generatedId = useId()
@@ -32,6 +34,7 @@ const hintId = computed(() => hint ? `${inputId.value}-hint` : undefined)
             type="text" 
             class="py-2 px-2 text-base rounded my-1" 
             :placeholder="placeholder" 
+            :disabled="disabled"
         />
         <p v-if="hint" :id="hintId" class="text-xs">{{ hint }}</p>
     </div>

@@ -43,6 +43,15 @@ const sizes = ['sm', 'md', 'lg'] as const
         placeholder="Enter text" 
         hint="This is a hint"
       />
+      </section>
+      <section class="row">
+      <h3>Input disabled</h3>
+      <MyUiInput 
+        label="Input text label"
+        placeholder="Enter text" 
+        hint="This is a hint"
+        disabled
+      />
     </section>
   </main>
 </template>
