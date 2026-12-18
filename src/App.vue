@@ -38,7 +38,11 @@ const sizes = ['sm', 'md', 'lg'] as const
     <hr />
     <section class="row">
       <h3>Input</h3>
-      <MyUiInput placeholder="Enter text" />
+      <MyUiInput 
+        label="Input text label"
+        placeholder="Enter text" 
+        hint="This is a hint"
+      />
     </section>
   </main>
 </template>
