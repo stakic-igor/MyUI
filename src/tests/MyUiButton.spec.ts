@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import UiButton from '@/components/ui/UiButton.vue'
+import UiButton from '@/components/MyUi/MyUiButton.vue'
 
 describe('UiButton', () => {
   it('renders button with text in default slot', () => {
